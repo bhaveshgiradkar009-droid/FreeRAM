@@ -6,15 +6,23 @@ A lightweight, **100% offline** Windows 10 & Windows 11 (64-bit) memory optimize
 
 ---
 
-## Download
+## Download (1-Click)
 
-Get the latest release (`FreeRAM.exe`) from **[Releases](../../releases/latest)**.
+[![Download FreeRAM.exe](https://img.shields.io/badge/⬇️_Download_FreeRAM.exe-v2.0.1_(Windows_10%2F11_64--bit)-2ea44f?style=for-the-badge)](https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe)
+[![Visit Download Page](https://img.shields.io/badge/🌐_Simple_Download_Website-Open_Page-0969da?style=for-the-badge)](https://bhaveshgiradkar009-droid.github.io/FreeRAM/)
+
+> **How to run:** Double-click `FreeRAM.exe` → click **Yes** on the Administrator prompt. *(If Windows SmartScreen appears, click **More info** → **Run anyway**.)*
+
+**Quick PowerShell Download & Run (for tech users):**
+```powershell
+irm https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe -OutFile "$env:TEMP\FreeRAM.exe"; & "$env:TEMP\FreeRAM.exe"
+```
 
 | File | Purpose | Size |
 | :--- | :--- | :--- |
-| **`FreeRAM.exe`** | Standalone 64-bit optimizer (recommended) | `13 KB` |
-| `Free-RAM.bat` | Optional double-click wrapper (runs `--silent`) | `210 B` |
-| `clean-ram.ps1` | Optional PowerShell launcher for automation | `196 B` |
+| **[`FreeRAM.exe`](https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe)** | Standalone 64-bit optimizer (recommended) | `13 KB` |
+| [`Free-RAM.bat`](https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/Free-RAM.bat) | Optional double-click wrapper (runs `--silent`) | `210 B` |
+| [`clean-ram.ps1`](https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/clean-ram.ps1) | Optional PowerShell launcher for automation | `196 B` |
 
 ---
 
