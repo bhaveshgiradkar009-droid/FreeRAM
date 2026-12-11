@@ -20,9 +20,7 @@ irm https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download
 
 | File | Purpose | Size |
 | :--- | :--- | :--- |
-| **[`FreeRAM.exe`](https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe)** | Standalone 64-bit optimizer (recommended) | `13 KB` |
-| [`Free-RAM.bat`](https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/Free-RAM.bat) | Optional double-click wrapper (runs `--silent`) | `210 B` |
-| [`clean-ram.ps1`](https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/clean-ram.ps1) | Optional PowerShell launcher for automation | `196 B` |
+| **[`FreeRAM.exe`](https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe)** | Standalone 64-bit optimizer (1-click download) | `13 KB` |
 
 ---
 
