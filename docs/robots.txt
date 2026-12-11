@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bhaveshgiradkar009-droid.github.io/FreeRAM/sitemap.xml
