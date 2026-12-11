@@ -48,11 +48,11 @@ xychart-beta
     bar [4.52, 5.16, 4.75]
 ```
 
-| Test Run | Before (Free / Used) | After (Free / Used) | RAM Freed | Memory Load Drop |
+| Test | Free RAM Before | Free RAM After | Total RAM Freed | RAM Used % |
 | :--- | :--- | :--- | :--- | :--- |
-| **Test 1 (Heavy Load)** | `1.95 GB` / `5.38 GB` | `4.52 GB` / `2.81 GB` | **`+2,625.3 MB` (`2.56 GB`)** | `73%` → `38%` |
-| **Test 2 (Moderate Load)** | `3.44 GB` / `3.88 GB` | `5.16 GB` / `2.17 GB` | **`+1,758.4 MB` (`1.72 GB`)** | `52%` → `29%` |
-| **Test 3 (Normal Load)** | `2.79 GB` / `4.54 GB` | `4.75 GB` / `2.58 GB` | **`+2,003.9 MB` (`1.96 GB`)** | `61%` → `35%` |
+| **Heavy Load** | `1.95 GB` | `4.52 GB` | **`+2.56 GB`** | `73%` → `38%` |
+| **Moderate Load** | `3.44 GB` | `5.16 GB` | **`+1.72 GB`** | `52%` → `29%` |
+| **Normal Load** | `2.79 GB` | `4.75 GB` | **`+1.96 GB`** | `61%` → `35%` |
 
 *(Works on any RAM type or capacity—4 GB, 8 GB, 16 GB, 32 GB, 64 GB+, DDR3/DDR4/DDR5/LPDDR5.)*
 
