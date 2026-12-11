@@ -3,283 +3,904 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FreeRAM Deep Optimizer v2.0.1 — Free Windows RAM Cleaner</title>
+  <title>FreeRAM Deep Optimizer v2.0.1 — Reclaim Windows RAM in Seconds</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --border: #1f2937;
+      --bg: #090a0f;
+      --surface: #11131a;
+      --surface-elevated: #171a24;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
       --text: #f3f4f6;
       --muted: #9ca3af;
+      --dim: #6b7280;
       --green: #22c55e;
+      --green-bright: #4ade80;
       --green-dark: #16a34a;
       --blue: #38bdf8;
+      --amber: #f59e0b;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 197, 94, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(56, 189, 248, 0.08), transparent);
       color: var(--text);
       line-height: 1.6;
-      padding: 24px 16px 60px;
+      padding: 88px 16px 72px;
     }
-    .container { max-width: 860px; margin: 0 auto; }
-    .hero {
-      text-align: center;
-      padding: 48px 20px 36px;
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Floating Pill Navbar */
+    .nav-wrap {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 0 16px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--blue);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+
+    .navbar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px 10px 18px;
+      background: rgba(17, 19, 26, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
-    h1 {
-      font-size: clamp(2rem, 5vw, 2.9rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.1rem;
-      max-width: 680px;
-      margin: 0 auto 28px;
-    }
-    .subtitle strong { color: #fff; }
-    .download-btn {
+
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: linear-gradient(135deg, var(--green), var(--green-dark));
-      color: #052e16;
-      font-weight: 800;
-      font-size: 1.15rem;
-      padding: 16px 32px;
-      border-radius: 12px;
       text-decoration: none;
-      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .download-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 36px rgba(34, 197, 94, 0.42);
-    }
-    .meta-row {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .meta-row a { color: var(--blue); text-decoration: none; }
-    .meta-row a:hover { text-decoration: underline; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-top: 24px;
-    }
-    h2 {
-      font-size: 1.3rem;
-      margin-bottom: 8px;
       color: #fff;
-    }
-    .card-desc {
-      color: var(--muted);
+      font-weight: 700;
       font-size: 0.95rem;
-      margin-bottom: 16px;
+      letter-spacing: -0.01em;
     }
-    .steps, .ram-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-    }
-    .step, .ram-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .ram-box { text-align: center; }
-    .ram-size { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
-    .ram-freed { font-size: 1.2rem; color: var(--green); font-weight: 800; margin: 6px 0 4px; }
-    .ram-pct { font-size: 0.85rem; color: var(--blue); }
-    .step-num {
-      display: inline-block;
+
+    .brand-icon {
       width: 28px;
       height: 28px;
-      line-height: 28px;
-      text-align: center;
       border-radius: 8px;
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--green);
-      font-weight: 700;
-      margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(56, 189, 248, 0.15));
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--green-bright);
     }
-    .step h3 { font-size: 1rem; margin-bottom: 6px; }
-    .step p { font-size: 0.92rem; color: var(--muted); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition-property: color;
+      transition-duration: 150ms;
+      transition-timing-function: ease-out;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green);
+      color: #052e16;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition-property: transform, background-color;
+      transition-duration: 150ms;
+      transition-timing-function: ease-out;
+    }
+
+    .nav-cta:hover { background: var(--green-bright); }
+    .nav-cta:active { transform: scale(0.96); }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 36px 8px 44px;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #d1d5db;
+      font-size: 0.83rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin-bottom: 22px;
+      transition-property: border-color, background-color;
+      transition-duration: 150ms;
+    }
+
+    .pill-link:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      text-wrap: balance;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #ffffff 30%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto 30px;
+      text-wrap: pretty;
+    }
+
+    .subtitle strong { color: #f9fafb; font-weight: 600; }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, var(--green-bright), var(--green));
+      color: #052e16;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 15px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition-property: transform, box-shadow;
+      transition-duration: 150ms;
+      transition-timing-function: ease-out;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(34, 197, 94, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-cli {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      color: #e5e7eb;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition-property: border-color, background-color, transform;
+      transition-duration: 150ms;
+    }
+
+    .btn-cli:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: var(--surface-elevated);
+    }
+
+    .btn-cli:active { transform: scale(0.97); }
+
+    .cli-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--blue);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 600;
+    }
+
+    .hero-meta {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Windows HUD Simulator */
+    .hud-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      margin-bottom: 28px;
+    }
+
+    .hud-inner {
+      background: #0b0d13;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .hud-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .pc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pc-pill {
+      background: var(--surface-elevated);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition-property: background-color, color, border-color;
+      transition-duration: 150ms;
+    }
+
+    .pc-pill.active {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--blue);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 740px) {
+      .hud-grid { grid-template-columns: 1fr; }
+    }
+
+    .meter-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .meter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meter-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .meter-val { font-size: 1.5rem; font-weight: 800; color: #fff; }
+
+    .bar-track {
+      height: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 90%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      transition-property: width, background;
+      transition-duration: 500ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-fill.clean {
+      background: linear-gradient(90deg, #16a34a, #4ade80);
+    }
+
+    .meter-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 16px;
+    }
+
+    .sim-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-sim {
+      flex: 1;
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition-property: background-color, transform;
+      transition-duration: 150ms;
+    }
+
+    .btn-sim:hover { background: var(--green-bright); }
+    .btn-sim:active { transform: scale(0.97); }
+
+    .btn-reset {
+      background: var(--surface-elevated);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover { color: #fff; }
+
+    .term-log {
+      background: #07080c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: #9ca3af;
+      min-height: 176px;
+    }
+
+    .term-ok { color: var(--green-bright); }
+    .term-info { color: var(--blue); }
+
+    /* Trust Bar */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .trust-icon {
+      color: var(--green-bright);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .trust-item strong { display: block; font-size: 0.92rem; color: #fff; }
+    .trust-item span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Sections */
+    .section { margin-top: 64px; }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      margin-bottom: 6px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; text-wrap: pretty; }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .step-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--green-bright);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { font-size: 0.92rem; color: var(--muted); text-wrap: pretty; }
+
+    /* Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+      padding: 8px 20px 14px;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      font-variant-numeric: tabular-nums;
     }
+
     th, td {
       text-align: left;
-      padding: 12px 10px;
+      padding: 14px 10px;
       border-bottom: 1px solid var(--border);
     }
-    th { color: var(--muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
-    .highlight { color: var(--green); font-weight: 700; }
+
+    tr:last-child td { border-bottom: none; }
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .good { color: var(--green-bright); font-weight: 700; }
+
     .note {
-      margin-top: 14px;
-      padding: 12px 14px;
-      background: rgba(56, 189, 248, 0.08);
-      border-left: 3px solid var(--blue);
-      border-radius: 6px;
-      font-size: 0.92rem;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      font-size: 0.9rem;
       color: #dbeafe;
     }
+
     code {
+      font-family: ui-monospace, Consolas, monospace;
       background: rgba(255, 255, 255, 0.08);
       padding: 2px 6px;
       border-radius: 5px;
-      font-size: 0.88em;
+      font-size: 0.86em;
+    }
+
+    .sha-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #0b0d13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #d1d5db;
       word-break: break-all;
     }
+
+    .footer-cta {
+      margin-top: 64px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--surface) 0%, #0b0d13 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 40px 24px;
+    }
+
     footer {
       text-align: center;
-      margin-top: 36px;
-      color: var(--muted);
-      font-size: 0.88rem;
+      margin-top: 40px;
+      color: var(--dim);
+      font-size: 0.86rem;
     }
-    footer a { color: var(--blue); text-decoration: none; }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: #fff; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
-      <div class="badge">v2.0.1 • Windows 10 &amp; 11 (64-bit) • 13 KB</div>
-      <h1>FreeRAM Deep Optimizer</h1>
-      <p class="subtitle">
-        Clears up to <strong>45% – 60%+ of used memory</strong> in seconds — bringing your <strong>total free RAM up to 62% – 75%</strong> on any Windows 10/11 PC (4 GB to 64+ GB). 100% offline, zero ads, zero background services, and safe to run anytime.
-      </p>
-      <a class="download-btn" href="https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe">
-        ⬇ Download FreeRAM.exe
+
+  <div class="nav-wrap">
+    <nav class="navbar">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </span>
+        <span>FreeRAM <span style="color: var(--dim); font-weight: 500;">v2.0.1</span></span>
       </a>
-      <div class="meta-row">
-        Free &amp; Portable • No Installation Needed •
-        <a href="https://github.com/bhaveshgiradkar009-droid/FreeRAM">View on GitHub</a>
+      <div class="nav-links">
+        <a href="#simulator">Simulator</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#how-it-works">How it Works</a>
+        <a href="https://github.com/bhaveshgiradkar009-droid/FreeRAM">GitHub</a>
       </div>
-    </section>
+      <a class="nav-cta" href="https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe">
+        Download
+      </a>
+    </nav>
+  </div>
 
-    <section class="card">
-      <h2>What to Expect on Your PC</h2>
-      <p class="card-desc">
-        Whether your PC is at 60% or 95%+ RAM usage, FreeRAM clears ~45% – 60%+ of used/cached memory and typically leaves <strong>62% – 75% of your total RAM free</strong>.
+  <main class="container">
+    <section class="hero">
+      <a class="pill-link" href="https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/tag/v2.0.1">
+        <span class="pill-dot"></span>
+        <span>v2.0.1 Released • 6-Stage Kernel &amp; Standby Optimizer →</span>
+      </a>
+      <h1>Reclaim your Windows RAM in 2 seconds.</h1>
+      <p class="subtitle">
+        Clears up to <strong>45% – 60%+ of used memory</strong> — bringing your <strong>total free RAM up to 62% – 75%</strong> on any Windows 10/11 PC (4 GB to 64+ GB). 100% offline, zero ads, zero background services.
       </p>
-      <div class="ram-grid">
-        <div class="ram-box">
-          <div class="ram-size">4 GB RAM PC</div>
-          <div class="ram-freed">~2.5 – 3.0 GB Free</div>
-          <div class="ram-pct">62% – 75% free after run</div>
+      <div class="cta-group">
+        <a class="btn-primary" href="https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download FreeRAM.exe
+        </a>
+        <button class="btn-cli" id="copyCliBtn" type="button" title="Copy PowerShell one-liner">
+          <span>irm .../FreeRAM.exe | run</span>
+          <span class="cli-tag" id="copyCliTag">Copy PS1</span>
+        </button>
+      </div>
+      <div class="hero-meta">
+        Windows 10 &amp; 11 (64-bit) • Portable 13 KB • No Installation Required
+      </div>
+    </section>
+
+    <!-- Interactive Live Simulator -->
+    <section id="simulator" class="hud-card">
+      <div class="hud-inner">
+        <div class="hud-top">
+          <div class="hud-title">
+            <span class="pill-dot"></span>
+            <span>Interactive Preview — Select Your PC RAM:</span>
+          </div>
+          <div class="pc-pills" id="pcPills">
+            <button class="pc-pill" data-gb="4" type="button">4 GB PC</button>
+            <button class="pc-pill active" data-gb="8" type="button">8 GB PC</button>
+            <button class="pc-pill" data-gb="16" type="button">16 GB PC</button>
+            <button class="pc-pill" data-gb="32" type="button">32 GB PC</button>
+          </div>
         </div>
-        <div class="ram-box">
-          <div class="ram-size">8 GB RAM PC</div>
-          <div class="ram-freed">~5.0 – 6.0 GB Free</div>
-          <div class="ram-pct">62% – 75% free after run</div>
-        </div>
-        <div class="ram-box">
-          <div class="ram-size">16 GB RAM PC</div>
-          <div class="ram-freed">~10.0 – 12.0 GB Free</div>
-          <div class="ram-pct">62% – 75% free after run</div>
-        </div>
-        <div class="ram-box">
-          <div class="ram-size">32 GB RAM PC</div>
-          <div class="ram-freed">~20.0 – 24.0 GB Free</div>
-          <div class="ram-pct">62% – 75% free after run</div>
+
+        <div class="hud-grid">
+          <div class="meter-box">
+            <div class="meter-header">
+              <span class="meter-label" id="meterState">BEFORE OPTIMIZATION (HEAVY LOAD)</span>
+              <span class="meter-val" id="meterPct">88% Used</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" id="barFill" style="width: 88%;"></div>
+            </div>
+            <div class="meter-stats">
+              <span id="usedText">Used: 7.04 GB / 8.00 GB</span>
+              <span id="freeText">Free: 0.96 GB (12%)</span>
+            </div>
+            <div class="sim-actions">
+              <button class="btn-sim" id="simRunBtn" type="button">▶ Simulate Optimize</button>
+              <button class="btn-reset" id="simResetBtn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="term-log" id="termLog">
+            <div>&gt; Ready on <span class="term-info">8 GB Windows 11 x64</span></div>
+            <div>&gt; Click <strong>Simulate Optimize</strong> to preview the 6-stage kernel &amp; cache cleanup.</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>How to Use (3 Easy Steps)</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Download</h3>
-          <p>Click the green <strong>Download FreeRAM.exe</strong> button above. It is a single 13 KB file.</p>
+    <!-- Trust Signals -->
+    <section class="trust-grid">
+      <div class="trust-item">
+        <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div><strong>100% Offline</strong><span>Zero telemetry or network calls</span></div>
+      </div>
+      <div class="trust-item">
+        <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <div><strong>13 KB Portable</strong><span>0% idle CPU, no background service</span></div>
+      </div>
+      <div class="trust-item">
+        <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+        <div><strong>Non-Destructive</strong><span>No registry edits, safe for open apps</span></div>
+      </div>
+      <div class="trust-item">
+        <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div><strong>SHA-256 Verified</strong><span>Checksums published below</span></div>
+      </div>
+    </section>
+
+    <!-- Benchmarks -->
+    <section id="benchmarks" class="section">
+      <div class="section-head">
+        <h2>Real Benchmark Results</h2>
+        <p>Tested on Windows 11 Pro (8 GB PC — 7.33 GB usable RAM) across three real-world load levels.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Test Scenario</th>
+              <th>Free Before</th>
+              <th>Free After</th>
+              <th>Used RAM Cleared</th>
+              <th>Memory Load</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Heavy Load</strong></td>
+              <td>1.95 GB</td>
+              <td><strong>4.52 GB (62% free)</strong></td>
+              <td class="good">+2.56 GB (48% of used)</td>
+              <td>73% → 38%</td>
+            </tr>
+            <tr>
+              <td><strong>Moderate Load</strong></td>
+              <td>3.44 GB</td>
+              <td><strong>5.16 GB (71% free)</strong></td>
+              <td class="good">+1.72 GB (44% of used)</td>
+              <td>52% → 29%</td>
+            </tr>
+            <tr>
+              <td><strong>Normal Load</strong></td>
+              <td>2.79 GB</td>
+              <td><strong>4.75 GB (65% free)</strong></td>
+              <td class="good">+1.96 GB (43% of used)</td>
+              <td>61% → 35%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="section">
+      <div class="section-head">
+        <h2>3 Steps. Zero Bloat.</h2>
+        <p>No setup wizard, no ads, no tray icon eating your RAM in the background.</p>
+      </div>
+      <div class="bento">
+        <div class="card">
+          <div class="step-badge">1</div>
+          <h3>Download FreeRAM.exe</h3>
+          <p>Grab the single 13 KB executable. Put it on your Desktop or pin it to your taskbar.</p>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>Open &amp; Allow</h3>
-          <p>Double-click <code>FreeRAM.exe</code> and click <strong>Yes</strong> on the Windows Administrator prompt.</p>
+        <div class="card">
+          <div class="step-badge">2</div>
+          <h3>Approve Administrator</h3>
+          <p>Double-click and click <strong>Yes</strong> on UAC so it can flush Windows Standby &amp; File caches.</p>
         </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>Done!</h3>
-          <p>Wait 2–3 seconds. FreeRAM cleans hidden Windows caches and shows your freed RAM.</p>
+        <div class="card">
+          <div class="step-badge">3</div>
+          <h3>Instant Cleanup</h3>
+          <p>All 6 stages complete in ~2 seconds and display a clean before/after RAM summary.</p>
         </div>
       </div>
+
       <div class="note">
-        <strong>Windows SmartScreen tip:</strong> If Windows shows <em>"Windows protected your PC"</em> on first run, click <strong>More info</strong> → <strong>Run anyway</strong>.
+        <strong>Windows SmartScreen Note:</strong> Because <code>FreeRAM.exe</code> is a free, unsigned indie utility, Windows may show <em>"Windows protected your PC"</em> on first run. Click <strong>More info</strong> → <strong>Run anyway</strong>.
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h3>Verify File Integrity (SHA-256)</h3>
+        <p>You can verify your downloaded <code>FreeRAM.exe</code> matches the official release hash:</p>
+        <div class="sha-box">
+          <span id="shaText">55B762BFD2464BC4E60C1D0B71E60240DFD4BE66A4B38B87B5586E35D7CEFD45</span>
+          <button class="pc-pill" id="copyShaBtn" type="button">Copy Hash</button>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Real Test Results (8 GB PC — 7.33 GB Usable RAM)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Test</th>
-            <th>Free Before</th>
-            <th>Free After</th>
-            <th>Used RAM Cleared</th>
-            <th>RAM Used %</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Heavy Load</strong></td>
-            <td>1.95 GB</td>
-            <td><strong>4.52 GB (62%)</strong></td>
-            <td class="highlight">+2.56 GB (48% of used)</td>
-            <td>73% → 38%</td>
-          </tr>
-          <tr>
-            <td><strong>Moderate Load</strong></td>
-            <td>3.44 GB</td>
-            <td><strong>5.16 GB (71%)</strong></td>
-            <td class="highlight">+1.72 GB (44% of used)</td>
-            <td>52% → 29%</td>
-          </tr>
-          <tr>
-            <td><strong>Normal Load</strong></td>
-            <td>2.79 GB</td>
-            <td><strong>4.75 GB (65%)</strong></td>
-            <td class="highlight">+1.96 GB (43% of used)</td>
-            <td>61% → 35%</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="card">
-      <h2>Privacy &amp; Verification</h2>
-      <p style="color: var(--muted); font-size: 0.95rem;">
-        • <strong>100% Offline:</strong> Zero telemetry, zero network calls, zero registry edits.<br />
-        • <strong>SHA-256 (<code>FreeRAM.exe</code>):</strong> <code>55B762BFD2464BC4E60C1D0B71E60240DFD4BE66A4B38B87B5586E35D7CEFD45</code>
-      </p>
+    <section class="footer-cta">
+      <h2 style="font-size: 1.7rem; margin-bottom: 10px;">Ready to free up your RAM?</h2>
+      <p style="color: var(--muted); margin-bottom: 22px;">Works on any 64-bit Windows 10 or Windows 11 PC.</p>
+      <a class="btn-primary" href="https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe">
+        ⬇ Download FreeRAM.exe (v2.0.1)
+      </a>
     </section>
 
     <footer>
-      MIT License • <a href="https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest">All Release Files</a>
+      MIT License •
+      <a href="https://github.com/bhaveshgiradkar009-droid/FreeRAM">GitHub Repository</a> •
+      <a href="https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest">All Release Files</a>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    (function () {
+      let selectedGb = 8;
+      let timerIds = [];
+
+      const pcPills = document.querySelectorAll('#pcPills .pc-pill');
+      const meterState = document.getElementById('meterState');
+      const meterPct = document.getElementById('meterPct');
+      const barFill = document.getElementById('barFill');
+      const usedText = document.getElementById('usedText');
+      const freeText = document.getElementById('freeText');
+      const termLog = document.getElementById('termLog');
+      const simRunBtn = document.getElementById('simRunBtn');
+      const simResetBtn = document.getElementById('simResetBtn');
+
+      function clearTimers() {
+        timerIds.forEach(clearTimeout);
+        timerIds = [];
+      }
+
+      function renderBefore() {
+        clearTimers();
+        const used = (selectedGb * 0.88).toFixed(2);
+        const free = (selectedGb * 0.12).toFixed(2);
+        meterState.textContent = 'BEFORE OPTIMIZATION (HEAVY LOAD)';
+        meterPct.textContent = '88% Used';
+        barFill.classList.remove('clean');
+        barFill.style.width = '88%';
+        usedText.textContent = `Used: ${used} GB / ${selectedGb}.00 GB`;
+        freeText.textContent = `Free: ${free} GB (12%)`;
+        termLog.innerHTML =
+          `<div>&gt; Ready on <span class="term-info">${selectedGb} GB Windows 11 x64</span></div>` +
+          `<div>&gt; Click <strong>Simulate Optimize</strong> to preview the 6-stage cleanup.</div>`;
+      }
+
+      pcPills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pcPills.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedGb = Number(btn.dataset.gb);
+          renderBefore();
+        });
+      });
+
+      simRunBtn.addEventListener('click', () => {
+        renderBefore();
+        const stages = [
+          '[1/6] Enabling SeDebug & Profile privileges...',
+          '[2/6] Trimming app working sets + GC...',
+          '[3/6] Kernel working-set trim (MemoryEmptyWorkingSets)...',
+          '[4/6] Flushing Windows System File Cache...',
+          '[5/6] Purging Modified & Standby Memory Lists...',
+          '[6/6] Combining duplicate physical pages...'
+        ];
+        termLog.innerHTML = '';
+        stages.forEach((line, idx) => {
+          const id = setTimeout(() => {
+            const div = document.createElement('div');
+            div.textContent = line;
+            termLog.appendChild(div);
+            if (idx === stages.length - 1) {
+              const usedAfter = (selectedGb * 0.31).toFixed(2);
+              const freeAfter = (selectedGb * 0.69).toFixed(2);
+              const freed = (selectedGb * 0.57).toFixed(2);
+              meterState.textContent = 'AFTER OPTIMIZATION (CLEANED)';
+              meterPct.textContent = '31% Used';
+              barFill.classList.add('clean');
+              barFill.style.width = '31%';
+              usedText.textContent = `Used: ${usedAfter} GB / ${selectedGb}.00 GB`;
+              freeText.textContent = `Free: ${freeAfter} GB (69%)`;
+              const done = document.createElement('div');
+              done.className = 'term-ok';
+              done.textContent = `✓ Done! Reclaimed +${freed} GB (69% RAM now free)`;
+              termLog.appendChild(done);
+            }
+          }, idx * 220);
+          timerIds.push(id);
+        });
+      });
+
+      simResetBtn.addEventListener('click', renderBefore);
+
+      const copyCliBtn = document.getElementById('copyCliBtn');
+      const copyCliTag = document.getElementById('copyCliTag');
+      const psCmd = 'irm https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe -OutFile "$env:TEMP\\FreeRAM.exe"; & "$env:TEMP\\FreeRAM.exe"';
+      copyCliBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(psCmd).then(() => {
+          copyCliTag.textContent = 'Copied ✓';
+          setTimeout(() => { copyCliTag.textContent = 'Copy PS1'; }, 1800);
+        });
+      });
+
+      const copyShaBtn = document.getElementById('copyShaBtn');
+      const shaText = document.getElementById('shaText').textContent;
+      copyShaBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(shaText).then(() => {
+          copyShaBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyShaBtn.textContent = 'Copy Hash'; }, 1800);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
