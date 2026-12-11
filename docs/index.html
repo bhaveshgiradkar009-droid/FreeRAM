@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreeRAM Deep Optimizer v2.0.1 — Free Windows RAM Cleaner</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .hero {
+      text-align: center;
+      padding: 48px 20px 36px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #052e16;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 16px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(34, 197, 94, 0.42);
+    }
+    .meta-row {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .meta-row a { color: var(--blue); text-decoration: none; }
+    .meta-row a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .step h3 { font-size: 1rem; margin-bottom: 6px; }
+    .step p { font-size: 0.92rem; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
+    .highlight { color: var(--green); font-weight: 700; }
+    .note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--blue);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #dbeafe;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      word-break: break-all;
+    }
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="badge">v2.0.1 • Windows 10 &amp; 11 (64-bit) • 13 KB</div>
+      <h1>FreeRAM Deep Optimizer</h1>
+      <p class="subtitle">
+        Reclaim 1.5 GB – 2.5+ GB of unused RAM in seconds. 100% offline, zero ads, zero background services, and safe to run anytime.
+      </p>
+      <a class="download-btn" href="https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest/download/FreeRAM.exe">
+        ⬇ Download FreeRAM.exe
+      </a>
+      <div class="meta-row">
+        Free &amp; Portable • No Installation Needed •
+        <a href="https://github.com/bhaveshgiradkar009-droid/FreeRAM">View on GitHub</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How to Use (3 Easy Steps)</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Download</h3>
+          <p>Click the green <strong>Download FreeRAM.exe</strong> button above. It is a single 13 KB file.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Open &amp; Allow</h3>
+          <p>Double-click <code>FreeRAM.exe</code> and click <strong>Yes</strong> on the Windows Administrator prompt.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Done!</h3>
+          <p>Wait 2–3 seconds. FreeRAM cleans hidden Windows caches and shows your freed RAM.</p>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Windows SmartScreen tip:</strong> If Windows shows <em>"Windows protected your PC"</em> on first run, click <strong>More info</strong> → <strong>Run anyway</strong>.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Benchmark Results (Windows 11 Pro, 7.33 GB RAM)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Test</th>
+            <th>Free RAM Before</th>
+            <th>Free RAM After</th>
+            <th>Total RAM Freed</th>
+            <th>RAM Used %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Heavy Load</strong></td>
+            <td>1.95 GB</td>
+            <td>4.52 GB</td>
+            <td class="highlight">+2.56 GB</td>
+            <td>73% → 38%</td>
+          </tr>
+          <tr>
+            <td><strong>Moderate Load</strong></td>
+            <td>3.44 GB</td>
+            <td>5.16 GB</td>
+            <td class="highlight">+1.72 GB</td>
+            <td>52% → 29%</td>
+          </tr>
+          <tr>
+            <td><strong>Normal Load</strong></td>
+            <td>2.79 GB</td>
+            <td>4.75 GB</td>
+            <td class="highlight">+1.96 GB</td>
+            <td>61% → 35%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Privacy &amp; Verification</h2>
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        • <strong>100% Offline:</strong> Zero telemetry, zero network calls, zero registry edits.<br />
+        • <strong>SHA-256 (<code>FreeRAM.exe</code>):</strong> <code>55B762BFD2464BC4E60C1D0B71E60240DFD4BE66A4B38B87B5586E35D7CEFD45</code>
+      </p>
+    </section>
+
+    <footer>
+      MIT License • <a href="https://github.com/bhaveshgiradkar009-droid/FreeRAM/releases/latest">All Release Files</a>
+    </footer>
+  </div>
+</body>
+</html>
